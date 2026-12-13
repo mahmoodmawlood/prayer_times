@@ -23,7 +23,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
 {
     'name': 'Ankara',
@@ -36,7 +36,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
   {
     'name': 'Istanbul',
@@ -49,7 +49,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
   {
     'name': 'بغداد',
@@ -340,7 +340,7 @@ final List<Map<String, dynamic>> defaultLocations = [
   {
     'name': 'Moscow',
     'latitude': 55.7558 ,
-    'longitude': 30.617,
+    'longitude': 37.617,
     'timezone': 3.0,
     'fajrCorr': 0.0,
     'sunriseCorr': 0.0,
@@ -546,7 +546,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'isDefault': 0,
   },
   {
-    'name': 'Amesterdam',
+    'name': 'Amsterdam',
     'latitude': 52.37 ,
     'longitude': 4.904,
     'timezone': 1.0,
@@ -573,7 +573,7 @@ final List<Map<String, dynamic>> defaultLocations = [
   },
   {
     'name': 'Paris',
-    'latitude': 48.96 ,
+    'latitude': 48.566,
     'longitude': 2.3522,
     'timezone': 1.0,
     'fajrCorr': 0.0,
@@ -634,7 +634,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
   {
     'name': 'Damascus',
@@ -647,7 +647,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
   {
     'name': 'Beirut',
@@ -660,7 +660,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
   {
   'name': 'Tokyo',
@@ -920,7 +920,7 @@ final List<Map<String, dynamic>> defaultLocations = [
     'asrCorr': 0.0,
     'magribCorr': 0.0,
     'ishaCorr': 0.0,
-    'isDefault': 1,
+    'isDefault': 0,
   },
 {
   'name': 'Tunis',

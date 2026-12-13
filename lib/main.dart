@@ -51,36 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
   List<Location> locations = [];
   Location? selectedPlace;
 
-final List<Map<String, dynamic>> defaultLocations = [  // Always available at start up
-  {
-    'name': 'Baghdad',
-    'latitude': 33.3152,
-    'longitude': 44.3661,
-    'timezone': 3.0,
-    'isDefault': 0,
-  },
-  {
-    'name': 'Kirkuk',
-    'latitude': 35.4681,
-    'longitude': 44.3922,
-    'timezone': 3.0,
-    'isDefault': 0,
-  },
-  {
-    'name': 'Mosul',
-    'latitude': 36.3400,
-    'longitude': 43.1300,
-    'timezone': 3.0,
-    'isDefault': 0,
-  },
-  {
-    'name': 'Basra',
-    'latitude': 30.5085,
-    'longitude': 47.7804,
-    'timezone': 3.0,
-    'isDefault': 0,
-  },
-];
+final List<Map<String, dynamic>> defaultLocations = [ ]; // Always available at start up
 
 
 // location controllers
@@ -408,9 +379,9 @@ Future<void> initializeLocations() async {
   // Read default location ID
   int? defaultId =
       await DatabaseHelper.instance.getDefaultPlaceId()!;
-  if(defaultId == null){defaultId = 1!;}
+  Location? defaultLocation;    
+
   // Find the default location
-  Location? defaultLocation;
 
   if (defaultId != null) {
     for (final place in savedLocations) {
@@ -420,6 +391,19 @@ Future<void> initializeLocations() async {
       }
     }
   }
+
+// If no saved default exists, find Mecca.
+defaultLocation ??= savedLocations.firstWhere(
+  (place) => place.name.toLowerCase() == 'mecca',
+  orElse: () => savedLocations.first,
+);
+
+// Save the selected default ID.
+if (defaultLocation.id != null) {
+  await DatabaseHelper.instance
+      .setDefaultPlace(defaultLocation.id!);
+}
+
 
   if (!mounted) return;
 
