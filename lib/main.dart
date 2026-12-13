@@ -7,6 +7,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:path/path.dart' as p;
 import 'dart:math';
 import 'defaultLocations.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,14 +15,23 @@ Future<void> main() async {
 
   runApp(const MyApp());
 }
-
+/*
 Future<void> initializeDatabaseFactory() async {
   if (!kIsWeb && Platform.isWindows) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
-}
+}  */
+Future<void> initializeDatabaseFactory() async {
 
+  if (kIsWeb) {
+    databaseFactory = databaseFactoryFfiWeb;
+  }
+  else if (Platform.isWindows) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  }
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -2212,7 +2222,7 @@ class DatabaseHelper{
   _database = await _initializeDB();
   return _database!;
  }
-
+/*
   Future<Database>_initializeDB() async{
     final dbPath = await getDatabasesPath();
     final path = p.join(dbPath, 'locations.db');
@@ -2250,6 +2260,56 @@ class DatabaseHelper{
 
     return db;
   }
+*/
+
+Future<Database> _initializeDB() async {
+
+  final factory = (!kIsWeb && Platform.isWindows)
+      ? databaseFactoryFfi
+      : databaseFactory;
+
+  final dbPath = await factory.getDatabasesPath();
+  final path = p.join(dbPath, 'locations.db');
+
+  final db = await factory.openDatabase(
+    path,
+    options: OpenDatabaseOptions(
+      version: 1,
+      onCreate: (db, version) async {
+
+        await db.execute('''
+          CREATE TABLE locations(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL COLLATE NOCASE UNIQUE,
+            latitude REAL NOT NULL,
+            longitude REAL NOT NULL,
+            timezone REAL NOT NULL,
+            fajrCorr REAL NOT NULL,
+            sunriseCorr REAL NOT NULL,
+            dhuhurCorr REAL NOT NULL,
+            asrCorr REAL NOT NULL,
+            magribCorr REAL NOT NULL,
+            ishaCorr REAL NOT NULL,
+            isDefault INTEGER NOT NULL DEFAULT 0
+          )
+        ''');
+
+        await db.execute('''
+          CREATE TABLE app_settings (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            default_place_id INTEGER
+          )
+        ''');
+      },
+    ),
+  );
+
+  await insertDefaultLocations(db);
+
+  return db;
+}
+
+
 
 Future<void> setDefaultPlace(int placeId) async {
   final db = await database;
