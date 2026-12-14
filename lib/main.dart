@@ -998,11 +998,11 @@ Future<void> addLocation() async {
                     ),
                 ), // end of button                                 
                 SizedBox(width: 5),
-                _inputBox(year,yearController, 35),
+                _inputBox(year,yearController),
                 SizedBox(width: 5),
-                _inputBox(month,monthController, 35),
+                _inputBox(month,monthController),
                 SizedBox(width: 5),
-                _inputBox(day,dayController, 35),
+                _inputBox(day,dayController),
               ]
             ), // Row for dates
             SizedBox(height:10),
@@ -2131,7 +2131,7 @@ double deltaTSeconds(double year) {
 
 
 // ***************************************************
-Widget _inputBox(String label, TextEditingController controller, double w) {
+Widget _inputBox(String label, TextEditingController controller) {
   return Expanded(
     child: SizedBox(
  //       width: w, // 65,
