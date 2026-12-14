@@ -10,7 +10,7 @@ workflows:
         script: flutter pub get
 
       - name: Build Flutter Web
-        script: flutter build web --release
+        script: flutter build web --release --base-href /prayer_times/
 
     artifacts:
       - build/web/**/*
