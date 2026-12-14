@@ -488,7 +488,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
             vertical: 12,
           ),
         title: Text(editing ? modifylocation : addlocation,
-          style: const TextStyle(fontSize: 18),
+          style: const TextStyle(fontSize: 16,fontWeight: FontWeight.bold),
           ),
         
         content: SizedBox(
@@ -501,7 +501,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: nameController,
                 decoration: InputDecoration(
                   labelText: name,
@@ -516,7 +516,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: latController,
                 decoration: InputDecoration(
                   labelText: lat,
@@ -531,7 +531,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: lonController,
                 decoration: InputDecoration(
                   labelText: lon,
@@ -546,7 +546,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: zonController,
                 decoration: InputDecoration(
                   labelText: zon,
@@ -563,7 +563,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: fajrController,
                 decoration: InputDecoration(
                   labelText: fajr,
@@ -578,7 +578,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: sunriseController,
                 decoration: InputDecoration(
                   labelText: sunrise,
@@ -593,7 +593,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: dhuhurController,
                 decoration: InputDecoration(
                   labelText: dhuhur,
@@ -608,7 +608,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: asrController,
                 decoration: InputDecoration(
                   labelText: asr,
@@ -623,7 +623,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: magribController,
                 decoration: InputDecoration(
                   labelText: magrib,
@@ -638,7 +638,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
               child: TextField(
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
-                style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
                 controller: ishaController,
                 decoration: InputDecoration(
                   labelText: isha,
