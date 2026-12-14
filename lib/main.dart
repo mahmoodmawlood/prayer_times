@@ -2111,7 +2111,7 @@ Widget _inputBox(String label, TextEditingController controller, double w) {
         textAlign: TextAlign.center,
         textAlignVertical: TextAlignVertical.center,
          
-        style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
         controller: controller,
         decoration: InputDecoration(filled: true, fillColor: Colors.lightBlue[200],
           labelText: label,
