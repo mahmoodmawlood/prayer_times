@@ -482,7 +482,7 @@ Future<void> showLocationDialog({bool editing = false}) async {
   final result = await showDialog<bool>(
     context: context,
     builder: (dialogContext) {
-     /* return AlertDialog(
+      return AlertDialog(
         insetPadding: const EdgeInsets.symmetric(
             horizontal: 12,
             vertical: 12,
@@ -763,26 +763,31 @@ Future<void> showLocationDialog({bool editing = false}) async {
           ),
         ],
       );  // return AlertDialog
-      */
+     //  */
 
-return AlertDialog(
-  title: const Text(
-    'Test Dialog',
-    style: TextStyle(fontSize: 16),
-  ),
-  content: const Text(
-    'This is a test',
-    style: TextStyle(fontSize: 16),
-  ),
-  actions: [
-    TextButton(
-      onPressed: () {
-        Navigator.pop(dialogContext);
-      },
-      child: const Text('Close'),
+/*return AlertDialog(
+  title: const Text('Test Dialog'),
+  content: SizedBox(
+    width: 400,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TextField(
+          style: const TextStyle(fontSize: 16),
+          decoration: const InputDecoration(
+            labelText: 'Name',
+          ),
+        ),
+        TextField(
+          style: const TextStyle(fontSize: 16),
+          decoration: const InputDecoration(
+            labelText: 'Latitude',
+          ),
+        ),
+      ],
     ),
-  ],
-);
+  ),
+); */
 
 
 
