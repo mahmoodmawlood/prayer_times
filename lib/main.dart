@@ -2175,12 +2175,12 @@ Widget _inputBox(String label, TextEditingController controller) {
         children: [
            Text(
             title,
-            style: TextStyle(fontSize:12, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize:16, fontWeight: FontWeight.bold),
           ),
           SizedBox(width: 8), 
       //    Expanded(        
             Text(value.isNotEmpty ? value : ' ',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
         //  ),
         ],
